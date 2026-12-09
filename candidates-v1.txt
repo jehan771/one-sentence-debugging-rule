@@ -1,0 +1,13 @@
+C1 [126c/126b OK] If a function returns success but nothing changed, follow the error path that swallowed the failure instead of the happy path.
+C2 [117c/119b OK] Reproduce the bug twice before fixing it — a bug you cannot reproduce twice is two different bugs wearing one report.
+C3 [110c/110b OK] Write down every assumption the code makes, then test the one you are most sure of first: the bug lives there.
+C4 [98c/98b OK] If it works on your machine but not in production, diff the environments before you diff the code.
+C5 [87c/87b OK] If it only fails under load, suspect shared mutable state before you blame the network.
+C6 [106c/106b OK] Bisect before you theorize: the commit that introduced the bug is worth more than ten hypotheses about it.
+C7 [87c/87b OK] When your fix does not work, verify you are actually running the code you just changed.
+C8 [101c/101b OK] Shrink the failing input to the smallest case that still fails before you read a single line of code.
+C9 [109c/109b OK] If the logs say everything is fine, print the real value at the exact line that fails and trust that instead.
+C10 [108c/108b OK] Change one thing at a time: if you change two, you will never know which one fixed it or which one broke it.
+C11 [103c/103b OK] If the bug disappears when you add a print statement, you have a race condition, not a logging problem.
+C12 [88c/90b OK] Delete code around the bug until it vanishes — the last thing you removed was hiding it.
+C13 [90c/90b OK] Ask what changed since it last worked, then prove it with the deploy log, not your memory.

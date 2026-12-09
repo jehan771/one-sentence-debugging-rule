@@ -1,0 +1,21 @@
+# LOCAL EVAL — debugging-rule — iterasi upgrade (proxy pairwise vs incumbent, skor game = 0.5+margin/10)
+# v1 (round-robin 13 kandidat, 78 pasang): C11 "If the bug disappears when you add a print statement, you have a race condition, not a logging problem." share 0.725 (12/12)
+# Iterasi 2 (5 penantang vs C11): V2 "If the bug vanishes when you add a print statement, the print slowed the race — you have a timing bug, not a logging bug."
+#   menang 0.6 (menjelaskan mekanisme, lebih konkret); V3 shared-state kalah 0.4; V4 Monday date-bug kalah 0.3;
+#   V5 "compare machines" kalah 0.3; V6 "caller passed garbage" kalah 0.4. -> incumbent baru V2.
+# Iterasi 3 (5 penantang vs V2): W2 "If the bug vanishes when you add a print, the print slowed the race: you have a timing bug, not a logging bug."
+#   menang 0.6 (lebih ekonomis, 129 karakter); W3 "watch the race reveal itself" kalah 0.3; W4 "slow one thread down" kalah 0.4;
+#   W5 debugger-timing kalah 0.4; W6 "force the timing" kalah 0.3. -> incumbent baru W2.
+# Iterasi 4 (5 penantang vs W2): X2 "watch it confess" kalah 0.3; X3 debugger-timing kalah 0.4;
+#   X4 "If a print statement fixes your bug, you never had a logging problem — you had a race, and the print won it." menang 0.6
+#   (punch "the print won it" lebih mudah diingat); X5 "slow the fast thread" kalah 0.4; X6 second-run state kalah 0.4. -> incumbent baru X4.
+# Iterasi 5 (4 penantang vs X4): Y2 "If a print statement fixes your bug, you had a race, not a logging problem — the print just won it."
+#   menang 0.6 (lebih ekonomis, 110 karakter, punch sama); Y3 reorder kalah 0.4; Y4 "+loser will confess" kalah 0.4;
+#   Y5 "bug fears print statements" kalah 0.4. -> incumbent baru Y2.
+# Iterasi 6 (4 penantang vs Y2, hipotesis baru): B2 "the print was the faster thread" kalah 0.4; B3 wordier kalah 0.4;
+#   B4 "outran it" kalah 0.4; B5 "confession" kalah 0.4. TIDAK ADA perbaikan (#1).
+# Iterasi 7 (4 penantang vs Y2): D2 "the print just won the race" hanya margin-1 (noise); D3 reorder kalah 0.4;
+#   D4 "was never a logging problem" hanya margin-1 (noise); D5 "only dies when you print" kalah 0.4.
+#   STOP: 2 iterasi berturut-turut tanpa perbaikan nyata (hanya varian margin-1 = noise judge stokastik) -> FREEZE Y2.
+# FINAL vs v1 head-to-head: Y2 menang 0.6 (margin 1) atas C11 (rantai: Y2>X4>W2>V2>C11).
+# FINAL: "If a print statement fixes your bug, you had a race, not a logging problem — the print just won it." (99 karakter)
